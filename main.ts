@@ -10,8 +10,16 @@ import { mkdirSync, writeFileSync } from "node:fs";
 // The entry: one line, 125 characters, crafted to the judge's brief.
 // Setup mirrors the three paragraphs beat by beat, then twists:
 // the thumb — the thing that has to do the replying — goes on strike.
-const ENTRY =
-  "I read paragraph one, gasped at paragraph two, and by paragraph three my thumb had unionized and refused to type more than k.";
+const BEAT_ONE = "I read paragraph one, gasped at paragraph two,";
+const BEAT_TWO = "and by paragraph three my thumb had unionized";
+const BEAT_THREE = "and refused to type more than k.";
+const ENTRY = `${BEAT_ONE} ${BEAT_TWO} ${BEAT_THREE}`;
+
+// Guard: the bounty gate is 1-280 characters; fail loudly instead of
+// silently writing an out-of-gate entry.
+if (ENTRY.length < 1 || ENTRY.length > 280) {
+  throw new Error(`Entry is ${ENTRY.length} characters; gate is 1-280.`);
+}
 
 const outDir = "/output";
 mkdirSync(outDir, { recursive: true });
